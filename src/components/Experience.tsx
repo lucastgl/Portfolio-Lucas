@@ -1,16 +1,5 @@
-import ExperienceList, { ExperienceItem } from "./ExperienceList";
-
-async function getExperiences(): Promise<ExperienceItem[]> {
-  try {
-    const res = await fetch("http://localhost:3001/api/experience", {
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) throw new Error("API error");
-    return res.json();
-  } catch {
-    return [];
-  }
-}
+import { getExperiences } from "@/lib/api/experience";
+import ExperienceList from "./ExperienceList";
 
 export default async function Experience() {
   const jobs = await getExperiences();

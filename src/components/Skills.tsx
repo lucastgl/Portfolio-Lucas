@@ -1,16 +1,5 @@
-import SkillsGrid, { SkillCategory } from "./SkillsGrid";
-
-async function getSkills(): Promise<SkillCategory[]> {
-  try {
-    const res = await fetch("http://localhost:3001/api/skills", {
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) throw new Error("API error");
-    return res.json();
-  } catch {
-    return [];
-  }
-}
+import { getSkills } from "@/lib/api/skills";
+import SkillsGrid from "./SkillsGrid";
 
 export default async function Skills() {
   const categories = await getSkills();
