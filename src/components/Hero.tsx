@@ -1,11 +1,11 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, type Transition } from "motion/react";
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, delay, ease: "easeOut" },
+  transition: { duration: 0.5, delay, ease: "easeOut" } satisfies Transition,
 });
 
 export default function Hero() {
@@ -26,7 +26,7 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-3xl w-full text-center">
         <motion.p {...fadeUp(0.1)} className="text-sm font-medium text-[#22C55E] tracking-widest uppercase mb-6">
-          Available for new opportunities
+          Every system can be improved when examined critically.
         </motion.p>
 
         <motion.h1 {...fadeUp(0.2)} className="text-5xl md:text-7xl font-bold tracking-tight text-[#F8FAFC] leading-[1.05] mb-4">
@@ -64,7 +64,7 @@ export default function Hero() {
           className="flex items-center justify-center gap-2 mt-10 text-sm text-[#64748B]"
         >
           <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-          Argentina · English B2 · Remote / Hybrid
+          Argentina · Remote / Hybrid
         </motion.div>
       </div>
 
