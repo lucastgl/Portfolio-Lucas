@@ -1,20 +1,19 @@
 export class ApiError extends Error {
-  constructor(public readonly status: number, message: string) {
-    super(message);
+  constructor(
+    public readonly status: number,
+    public readonly statusText: string,
+  ) {
+    super(`API error ${status}: ${statusText}`);
     this.name = "ApiError";
   }
 }
 
 export async function apiFetch<T>(
-  endpoint: string,
-  options?: RequestInit
+  path: string,
+  init?: RequestInit,
 ): Promise<T> {
-  const res = await fetch(`${process.env.API_URL}${endpoint}`, options);
-  if (!res.ok) {
-    throw new ApiError(
-      res.status,
-      `API error ${res.status}: ${res.statusText}`
-    );
-  }
+  const apiUrl = process.env.API_URL ?? "http://localhost:3001";
+  const res = await fetch(`${apiUrl}${path}`, init);
+  if (!res.ok) throw new ApiError(res.status, res.statusText);
   return res.json() as Promise<T>;
 }

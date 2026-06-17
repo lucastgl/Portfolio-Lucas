@@ -33,7 +33,7 @@ describe("apiFetch", () => {
       statusText: "Not Found",
     });
 
-    const error = await apiFetch("/test").catch((e) => e);
+    const error = await apiFetch("/test").catch((e) => e) as ApiError;
 
     expect(error).toBeInstanceOf(ApiError);
     expect(error.status).toBe(404);
